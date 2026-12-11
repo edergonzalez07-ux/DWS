@@ -1,0 +1,33 @@
+// Copia aquí todos los comandos que has usado para crear la base de datos.
+
+//Para la creacion de la database
+
+CREATE DATABASE Examen;
+
+//Para la creacion de las tablas de la base de datos
+
+CREATE TABLE solicitantes (
+    id INT AUTO_INCREMENT PRIMARY KEY, 
+    nombre VARCHAR(50) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    dni VARCHAR(9) NOT NULL UNIQUE,
+    f_nac DATE NOT NULL,
+    tlf VARCHAR(15),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    profesion VARCHAR(100) NOT NULL,
+    jornada_parcial BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE idiomas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_idioma VARCHAR(50) NOT NULL UNIQUE
+);
+//Ya que solo se puede o euskera o ingles
+ALTER TABLE idiomas
+ADD CONSTRAINT chk_nombre_idioma CHECK (nombre_idioma IN ('Euskera', 'Inglés'));
+
+INSERT INTO idiomas (nombre_idioma) VALUES ('Euskera'), ('Inglés');
+
+ALTER TABLE solicitantes
+ADD COLUMN idioma VARCHAR(30) NULL,
+ADD COLUMN nivel_idioma VARCHAR(20) NULL;
